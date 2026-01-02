@@ -513,9 +513,9 @@ Want to build similar projects? Key concepts:
 
 ## 📞 Contact
 
-- GitHub: [@yourusername](https://github.com/yourusername)
-- LinkedIn: [Your Name](https://linkedin.com/in/yourprofile)
-- Email: your.email@example.com
+- GitHub: [yashpatil-byte](https://github.com/yashpatil-byte)
+- LinkedIn: [Yash Santosh Patil]https://www.linkedin.com/in/yash-patil-57a53a1a6
+- Email: yashpatilcareer@gmail.com / patil.y1@northeastern.edu
 
 ---
 

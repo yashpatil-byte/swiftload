@@ -1,0 +1,50 @@
+version: '3.8'
+
+services:
+  swiftload:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: swiftload:latest
+    container_name: swiftload
+    volumes:
+      # Mount downloads directory
+      - ./downloads:/downloads
+      # Mount for benchmarks
+      - ./benchmark_results:/app/benchmark_results
+    environment:
+      - PYTHONUNBUFFERED=1
+    # Override command for interactive use
+    command: /bin/bash
+    stdin_open: true
+    tty: true
+
+  # Service for running tests
+  test:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: swiftload:latest
+    volumes:
+      - .:/app
+    command: python -m pytest tests/ -v
+    environment:
+      - PYTHONUNBUFFERED=1
+
+  # Service for running benchmarks
+  benchmark:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: swiftload:latest
+    volumes:
+      - ./benchmark_results:/app/benchmark_results
+    command: >
+      python benchmarks/benchmark.py
+      https://speed.hetzner.de/100MB.bin
+      --threads 2,4,8
+      --output /app/benchmark_results
+      --json /app/benchmark_results/results.json
+    environment:
+      - PYTHONUNBUFFERED=1
+

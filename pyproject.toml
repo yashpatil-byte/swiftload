@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=45", "wheel", "setuptools_scm[toml]>=6.2"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "swiftload"
+version = "1.0.0"
+description = "High-Performance Multithreaded File Downloader"
+authors = [{name = "Yash Patil"}]
+requires-python = ">=3.11"
+dependencies = [
+    "requests>=2.31.0",
+    "pytest>=7.4.0",
+    "pytest-cov>=4.1.0",
+]
+
+[project.scripts]
+swiftload = "swiftload.client.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["swiftload*"]
+
